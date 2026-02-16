@@ -1,0 +1,50 @@
+app:
+  name: endpoint-monitor
+  env: lab
+  retention_days: 7
+  rotation_mb: 5
+  log_path: logs/secure.log
+  report_path: reports
+  key_path: security/keys/fernet.key
+
+collection:
+  interval_seconds: 5
+  enable_keyboard_activity: true
+  enable_mouse_activity: true
+  store_keystrokes: true
+  keystroke_max_len: 512
+  enable_process_monitor: true
+  enable_session_tracker: true
+  active_window_command: "xdotool getactivewindow getwindowname"
+
+rbac:
+  users:
+    - username: admin
+      role: admin
+      password_hash: "pbkdf2_sha256$200000$/dAuDdst90aO7B8BUdM84A==$I9PMhppSeiLznoEbx+J0czm4w1YIjiK79gyc7lhiSSI="
+    - username: analyst
+      role: analyst
+      password_hash: "pbkdf2_sha256$200000$9zYVn+4758tWRlQ/vQKzHg==$OrmP+0c7u8zlzbuvSxnvUmNMeTRxI2/TmjVlUonimHw="
+
+thresholds:
+  rapid_typing_per_sec: 12
+  idle_burst_threshold_sec: 300
+  idle_to_active_burst_events: 40
+  suspicious_process_names:
+    - bash
+    - sh
+    - zsh
+    - dash
+    - cmd.exe
+    - powershell.exe
+    - pwsh
+    - python
+    - python3
+  repeated_process_window_sec: 60
+  repeated_process_count: 5
+
+reporting:
+  include_mitre_mapping: true
+  include_recommendations: true
+  export_siem_json: true
+

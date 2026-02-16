@@ -1,0 +1,4 @@
+pynput==1.7.6
+psutil==5.9.8
+cryptography==42.0.7
+PyYAML==6.0.1
